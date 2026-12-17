@@ -35,51 +35,89 @@ limitations under the License.
 
 > Construct a Givens plane rotation.
 
+<section class="installation">
 
+## Installation
+
+```bash
+npm install @stdlib/blas-base-drotg
+```
+
+Alternatively,
+
+-   To load the package in a website via a `script` tag without installation and bundlers, use the [ES Module][es-module] available on the [`esm`][esm-url] branch (see [README][esm-readme]).
+-   If you are using Deno, visit the [`deno`][deno-url] branch (see [README][deno-readme] for usage intructions).
+-   For use in Observable, or in browser/node environments, use the [Universal Module Definition (UMD)][umd] build available on the [`umd`][umd-url] branch (see [README][umd-readme]).
+
+The [branches.md][branches-url] file summarizes the available branches and displays a diagram illustrating their relationships.
+
+To view installation and usage instructions specific to each branch build, be sure to explicitly navigate to the respective README files on each branch, as linked to above.
+
+</section>
 
 <section class="usage">
 
 ## Usage
 
 ```javascript
-import drotg from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-drotg@esm/index.mjs';
+var drotg = require( '@stdlib/blas-base-drotg' );
 ```
 
-You can also import the following named exports from the package:
+#### drotg( A, B, C, S )
+
+Constructs a Givens plane rotation.
 
 ```javascript
-import { assign } from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-drotg@esm/index.mjs';
-```
+var Float64Array = require( '@stdlib/array-float64' );
 
-#### drotg( a, b )
+var A = new Float64Array( [ 0.0 ] );
+var B = new Float64Array( [ 2.0 ] );
+var C = new Float64Array( 1 );
+var S = new Float64Array( 1 );
 
-Constructs a Givens plane rotation provided two double-precision floating-point values `a` and `b`.
-
-```javascript
-var out = drotg( 0.0, 2.0 );
-// returns <Float64Array>[ 2.0, 1.0, 0.0, 1.0 ]
+drotg( A, B, C, S );
+// A => <Float64Array>[ 2.0 ]
+// B => <Float64Array>[ 1.0 ]
+// C => <Float64Array>[ 0.0 ]
+// S => <Float64Array>[ 1.0 ]
 ```
 
 The function has the following parameters:
 
--   **a**: rotational elimination parameter.
--   **b**: rotational elimination parameter.
+-   **A**: [`Float64Array`][mdn-float64array] containing a single element which specifies the first rotational elimination parameter and is overwritten by `r`.
+-   **B**: [`Float64Array`][mdn-float64array] containing a single element which specifies the second rotational elimination parameter and is overwritten by `z`.
+-   **C**: [`Float64Array`][mdn-float64array] containing a single element which is overwritten by the cosine of the rotation.
+-   **S**: [`Float64Array`][mdn-float64array] containing a single element which is overwritten by the sine of the rotation.
 
-#### drotg.assign( a, b, out, stride, offset )
+#### drotg.assign( A, offsetA, B, offsetB, C, offsetC, S, offsetS )
 
-Constructs a Givens plane rotation provided two double-precision floating-point values `a` and `b` and assigns results to an output array.
+Constructs a Givens plane rotation and assigns results to output arrays.
 
 ```javascript
-import Float64Array from 'https://cdn.jsdelivr.net/gh/stdlib-js/array-float64@esm/index.mjs';
+var Float64Array = require( '@stdlib/array-float64' );
 
-var out = new Float64Array( 4 );
+var A = new Float64Array( [ 0.0, 0.0 ] );
+var B = new Float64Array( [ 0.0, 2.0 ] );
+var C = new Float64Array( 2 );
+var S = new Float64Array( 2 );
 
-var y = drotg.assign( 0.0, 2.0, out, 1, 0 );
-// returns <Float64Array>[ 2.0, 1.0, 0.0, 1.0 ]
-
-var bool = ( y === out );
-// returns true
+drotg.assign( A, 1, B, 1, C, 1, S, 1 );
+// A => <Float64Array>[ 0.0, 2.0 ]
+// B => <Float64Array>[ 0.0, 1.0 ]
+// C => <Float64Array>[ 0.0, 0.0 ]
+// S => <Float64Array>[ 0.0, 1.0 ]
 ```
+
+The function has the following parameters:
+
+-   **A**: [`Float64Array`][mdn-float64array] containing an element which specifies the first rotational elimination parameter and is overwritten by `r`.
+-   **offsetA**: index of the element in `A`.
+-   **B**: [`Float64Array`][mdn-float64array] containing an element which specifies the second rotational elimination parameter and is overwritten by `z`.
+-   **offsetB**: index of the element in `B`.
+-   **C**: [`Float64Array`][mdn-float64array] containing an element which is overwritten by the cosine of the rotation.
+-   **offsetC**: index of the element in `C`.
+-   **S**: [`Float64Array`][mdn-float64array] containing an element which is overwritten by the sine of the rotation.
+-   **offsetS**: index of the element in `S`.
 
 </section>
 
@@ -99,26 +137,23 @@ var bool = ( y === out );
 
 ## Examples
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<body>
-<script type="module">
+```javascript
+var discreteUniform = require( '@stdlib/random-base-discrete-uniform' );
+var Float64Array = require( '@stdlib/array-float64' );
+var drotg = require( '@stdlib/blas-base-drotg' );
 
-import discreteUniform from 'https://cdn.jsdelivr.net/gh/stdlib-js/random-base-discrete-uniform@esm/index.mjs';
-import drotg from 'https://cdn.jsdelivr.net/gh/stdlib-js/blas-base-drotg@esm/index.mjs';
+var A = new Float64Array( 1 );
+var B = new Float64Array( 1 );
+var C = new Float64Array( 1 );
+var S = new Float64Array( 1 );
 
-var out;
 var i;
-
 for ( i = 0; i < 100; i++ ) {
-    out = drotg( discreteUniform( -5, 5 ), discreteUniform( -5, 5 ) );
-    console.log( out );
+    A[ 0 ] = discreteUniform( -5, 5 );
+    B[ 0 ] = discreteUniform( -5, 5 );
+    drotg( A, B, C, S );
+    console.log( 'r:', A[ 0 ], 'z:', B[ 0 ], 'c:', C[ 0 ], 's:', S[ 0 ] );
 }
-
-</script>
-</body>
-</html>
 ```
 
 </section>
@@ -142,7 +177,7 @@ for ( i = 0; i < 100; i++ ) {
 
 ## Notice
 
-This package is part of [stdlib][stdlib], a standard library with an emphasis on numerical and scientific computing. The library provides a collection of robust, high performance libraries for mathematics, statistics, streams, utilities, and more.
+This package is part of [stdlib][stdlib], a standard library for JavaScript and Node.js, with an emphasis on numerical and scientific computing. The library provides a collection of robust, high performance libraries for mathematics, statistics, streams, utilities, and more.
 
 For more information on the project, filing bug reports and feature requests, and guidance on how to develop [stdlib][stdlib], see the main project [repository][stdlib].
 
@@ -208,6 +243,8 @@ Copyright &copy; 2016-2026. The Stdlib [Authors][stdlib-authors].
 [blas]: http://www.netlib.org/blas
 
 [blas-drotg]: https://www.netlib.org/lapack/explore-html/d7/dc5/group__rotg_gaafa91c51f75df6c3f2182032a221c2db.html#gaafa91c51f75df6c3f2182032a221c2db
+
+[mdn-float64array]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Float64Array
 
 </section>
 
