@@ -4,7 +4,19 @@
 
 <section class="release" id="unreleased">
 
-## Unreleased (2026-12-13)
+## Unreleased (2026-12-17)
+
+<section class="breaking-changes">
+
+### BREAKING CHANGES
+
+-   [`d81ab38`](https://github.com/stdlib-js/stdlib/commit/d81ab3857c77db64ec3dc2f8fd0cea43f933fc97): use separate output arrays
+
+    -   This commit replaces a single output array with two separate output array arguments, thus more closely mirroring the underlying BLAS API. This further allows for eventually providing separate ndarray arguments for the respective quantities, which is a general pattern we are working toward.
+
+</section>
+
+<!-- /.breaking-changes -->
 
 <section class="commits">
 
@@ -12,6 +24,7 @@
 
 <details>
 
+-   [`d81ab38`](https://github.com/stdlib-js/stdlib/commit/d81ab3857c77db64ec3dc2f8fd0cea43f933fc97) - **refactor:** update `blas/base/drotg` to use separate in/out arrays [(#16954)](https://github.com/stdlib-js/stdlib/pull/16954) _(by Ujjwal Verma)_
 -   [`78ad2fa`](https://github.com/stdlib-js/stdlib/commit/78ad2fa5dbb12ce808dec93197d5343745ff91b8) - **docs:** normalize trailing newlines in REPL help texts [(#16420)](https://github.com/stdlib-js/stdlib/pull/16420) _(by Philipp Burckhardt)_
 -   [`10a84e4`](https://github.com/stdlib-js/stdlib/commit/10a84e4c9eed0d45927561f7998027339061cae3) - **chore:** clean-up [(#15165)](https://github.com/stdlib-js/stdlib/pull/15165) _(by Philipp Burckhardt)_
 -   [`45ebb64`](https://github.com/stdlib-js/stdlib/commit/45ebb649778cb49d7b1ba95ead3ed544b575882b) - **test:** migrate `blas/base/drotg` to ULP-based assertions [(#15152)](https://github.com/stdlib-js/stdlib/pull/15152) _(by Philipp Burckhardt, Athan Reines)_
@@ -28,11 +41,12 @@
 
 ### Contributors
 
-A total of 3 people contributed to this release. Thank you to the following contributors:
+A total of 4 people contributed to this release. Thank you to the following contributors:
 
 -   Athan Reines
 -   Karan Anand
 -   Philipp Burckhardt
+-   Ujjwal Verma
 
 </section>
 
