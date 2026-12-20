@@ -4,11 +4,15 @@
 
 <section class="release" id="unreleased">
 
-## Unreleased (2026-12-17)
+## Unreleased (2026-12-20)
 
 <section class="breaking-changes">
 
 ### BREAKING CHANGES
+
+-   [`1a84a61`](https://github.com/stdlib-js/stdlib/commit/1a84a614cf49836038be2fc631de54389437f384): rename `assign` method to `ndarray`
+
+    -   This change was made in order to align `drotg` with other packages in this namespace supporting single-element output arrays with a single offset parameter. The offset parameter is intended to support generalized ndarray usage, so aligning the method name makes sense and is consistent with elsewhere. To migrate, users should simply update their usage of `assign` to `ndarray`.
 
 -   [`d81ab38`](https://github.com/stdlib-js/stdlib/commit/d81ab3857c77db64ec3dc2f8fd0cea43f933fc97): use separate output arrays
 
@@ -24,6 +28,7 @@
 
 <details>
 
+-   [`1a84a61`](https://github.com/stdlib-js/stdlib/commit/1a84a614cf49836038be2fc631de54389437f384) - **refactor:** rename `assign` method to `ndarray` in `blas/base/drotg` [(#17609)](https://github.com/stdlib-js/stdlib/pull/17609) _(by Ujjwal Verma)_
 -   [`d81ab38`](https://github.com/stdlib-js/stdlib/commit/d81ab3857c77db64ec3dc2f8fd0cea43f933fc97) - **refactor:** update `blas/base/drotg` to use separate in/out arrays [(#16954)](https://github.com/stdlib-js/stdlib/pull/16954) _(by Ujjwal Verma)_
 -   [`78ad2fa`](https://github.com/stdlib-js/stdlib/commit/78ad2fa5dbb12ce808dec93197d5343745ff91b8) - **docs:** normalize trailing newlines in REPL help texts [(#16420)](https://github.com/stdlib-js/stdlib/pull/16420) _(by Philipp Burckhardt)_
 -   [`10a84e4`](https://github.com/stdlib-js/stdlib/commit/10a84e4c9eed0d45927561f7998027339061cae3) - **chore:** clean-up [(#15165)](https://github.com/stdlib-js/stdlib/pull/15165) _(by Philipp Burckhardt)_
